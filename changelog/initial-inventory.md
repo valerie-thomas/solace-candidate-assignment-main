@@ -18,7 +18,7 @@ This file contains an inventory of initially identified bugs and areas of improv
     3. NextJS version is outdated
     4. Table includes city, but not state. It seems a fair assumption that most users will want to filter by state as well as city (ie. in cases where Aurora could be Aurora, CO or Aurora, IL).
     5. Similarly, it would be useful to be able to search by certain fields (such as specialty) specifically, rather than using a general text search.
-    6. Specialties are unsorted, which increases the time it will take for patients to find a doctor serving a specific specialty.
+    (DONE) 6. Specialties are unsorted, which increases the time it will take for patients to find a doctor serving a specific specialty.
 
 # Presentation
     # High priority
