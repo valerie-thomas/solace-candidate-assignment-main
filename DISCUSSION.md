@@ -1,13 +1,12 @@
 Short-term improvements (ie. what would be next on my agenda if I were to devote more time to this)
-1. (DB Layer) Implement an actual PostGres DB with proper data mocking
-2. (Back-end) Replace the manual search function with a query of the PostGres DB
+1. (Back- and front-end) Replace single text box search with inputs appropriate to each field. This would allow us to optimize the DB query and offer more deliberate filtering options to users (such as a number dropdown for minimum years in practice, or city/state dropdowns)
+2. Normalize PostGres DB (add a table for specialties, and advocate-specialties to track the cross-section of each advocate's specialties instead of resorting to storing as a JSON array)
 3. (Front-end) Revisit presentation of the table rows. I made some small improvements here, but it's still far from enterprise ready.
 4. (Front-end) Add sort functionality when clicking on table headers.
 5. (Back- and front-end) Add pagination to API and table
-6. (Back- and front-end) Add additional search inputs, such as a city/state dropdown
-7. (Front-end) Ensure table is responsive, both in terms of utilizing width of larger browsers and in terms of reformatting to fit mobile/tablet views
-8. (Front-end) Improve presentation for specialties, either by wrapping in an expandable div/button or by wrapping each specialty in a small card to reduce amount of vertical space taken up by each. This could be paired with an input that allows users to select specialties, in which case we could hide any specialties which the user hadn't selected.
-9. (Front-end) Improve presentation for phone number, most likely by adding a mask to format as (###) ###-####
+6. (Front-end) Ensure table is responsive, both in terms of utilizing width of larger browsers and in terms of reformatting to fit mobile/tablet views
+7. (Front-end) Improve presentation for specialties, either by wrapping in an expandable div/button or by wrapping each specialty in a small card to reduce amount of vertical space taken up by each. This could be paired with an input that allows users to select specialties, in which case we could hide any specialties which the user hadn't selected.
+8. (Front-end) Improve presentation for phone number, most likely by adding a mask to format as (###) ###-####
 
 
 Room for improvement (ie. Tech Debt that I'd want to address with even more time)
