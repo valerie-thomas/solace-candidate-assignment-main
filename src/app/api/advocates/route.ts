@@ -1,40 +1,51 @@
 import db from "../../../db";
 import { advocates } from "../../../db/schema";
-import { advocateData } from "../../../db/seed/advocates";
+import { sql, or, ilike, and } from "drizzle-orm";
+import type { InferSelectModel } from "drizzle-orm";
 
 export async function GET(request: Request) {
-  // Uncomment this line to use a database
-  // const baseData = await db.select().from(advocates);
-
   const url = new URL(request.url);
   const query = (url.searchParams.get("query") || "").trim();
 
-  // Using seed data for now
-  const baseData = advocateData;
+  try {
+    let dbResults;
 
-  if (!query) {
-    return Response.json({ data: baseData });
-  }
+    if (!query) {
+      dbResults = await db.select().from(advocates);
+    } else {
+      const searchWords = query.split(/\s+/).filter((w) => w.length > 0);
 
-  const searchWords = query.split(/\s+/).map((w) => w.toLowerCase());
+      const wordConditions = searchWords.map((word) => {
+        const searchPattern = `%${word.toLowerCase()}%`;
+        
+        return or(
+          ilike(advocates.firstName, searchPattern),
+          ilike(advocates.lastName, searchPattern),
+          ilike(advocates.city, searchPattern),
+          ilike(advocates.degree, searchPattern),
+          sql`EXISTS (
+            SELECT 1 FROM jsonb_array_elements_text(${advocates.specialties}) AS specialty
+            WHERE LOWER(specialty) LIKE ${searchPattern}
+          )`,
+          sql`CAST(${advocates.yearsOfExperience} AS TEXT) LIKE ${searchPattern}`
+        );
+      });
 
-  const filtered = baseData.filter((advocate) => {
-    const firstName = advocate.firstName?.toLowerCase() || "";
-    const lastName = advocate.lastName?.toLowerCase() || "";
-    const city = advocate.city?.toLowerCase() || "";
-    const degree = advocate.degree?.toLowerCase() || "";
-    const specialties = (advocate.specialties || []).map((s) => s.toLowerCase());
-    const years = advocate.yearsOfExperience?.toString() || "";
+      // All words must match at least one field
+      const whereCondition = and(...wordConditions);
 
-    return searchWords.every((word) =>
-      firstName.includes(word) ||
-      lastName.includes(word) ||
-      city.includes(word) ||
-      degree.includes(word) ||
-      specialties.some((s) => s.includes(word)) ||
-      years.includes(word)
+      dbResults = await db
+        .select()
+        .from(advocates)
+        .where(whereCondition);
+    }
+
+    return Response.json({ data: dbResults });
+  } catch (error) {
+    console.error("Database query error:", error);
+    return Response.json(
+      { error: "Failed to fetch advocates from database" },
+      { status: 500 }
     );
-  });
-
-  return Response.json({ data: filtered });
+  }
 }
