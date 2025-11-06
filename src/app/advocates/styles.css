@@ -1,0 +1,17 @@
+.pageHeader {
+    background-color: #265b4e;
+    display: flex;
+    padding: 10px 5px;
+}
+
+.headerText {
+    color: white;
+    margin-left: 2px;
+    font-family:  Lucida, sans-serif;
+}
+
+.searchHeader {
+    color: white;
+    margin-left: 2px;
+    font-family:  Lucida, sans-serif;
+}
